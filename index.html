@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA X1 — Silence the world. Hear everything.</title>
+  <meta name="description" content="AURA X1 premium wireless over-ear headphones. Adaptive noise cancellation, immersive spatial audio, precision-tuned sound." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-logo">AURA</div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+      <div class="loader-status" id="loaderStatus">Tuning drivers…</div>
+    </div>
+  </div>
+
+  <!-- ============ FIXED 3D CANVAS ============ -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="canvas-vignette" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#hero" data-scroll-to="hero">AURA<span class="nav-logo-x">X1</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#design" data-scroll-to="design">Design</a>
+      <a href="#sound" data-scroll-to="sound">Sound</a>
+      <a href="#anc" data-scroll-to="anc">Silence</a>
+      <a href="#spatial" data-scroll-to="spatial">Spatial</a>
+      <a href="#finish" data-scroll-to="finish">Finish</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="nav-price" id="navPrice">$399</span>
+      <button class="btn btn-primary btn-sm" data-scroll-to="buy">Buy Now</button>
+    </div>
+  </header>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-fill" id="scrollFill"></div></div>
+
+  <main id="content">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="section hero" id="hero" data-section="0">
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Introducing</p>
+        <h1 class="hero-title reveal">
+          <span class="hero-title-line">AURA <em>X1</em></span>
+        </h1>
+        <p class="hero-tagline reveal" id="heroTagline">Silence the world. Hear everything.</p>
+        <p class="hero-sub reveal">Adaptive noise cancellation. Immersive spatial audio. Precision-tuned sound inside a sculpted, ultra-comfortable design.</p>
+        <div class="hero-cta reveal">
+          <button class="btn btn-primary" data-scroll-to="buy">Buy Now — <span id="heroPrice">$399</span></button>
+          <button class="btn btn-ghost" data-scroll-to="sound">Explore Sound</button>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-hint-line"></div>
+      </div>
+    </section>
+
+    <!-- ============ 2. DESIGN / CRAFT ============ -->
+    <section class="section split split-right" id="design" data-section="1">
+      <div class="split-content">
+        <p class="eyebrow reveal">Design</p>
+        <h2 class="section-title reveal">Sculpted from<br /><em>a single idea.</em></h2>
+        <p class="section-body reveal">Precision-machined aluminum yokes. A memory-steel headband wrapped in vegan leather. Every surface is milled, anodized, and hand-finished to a tolerance of 40 microns.</p>
+        <ul class="feature-list reveal">
+          <li><span class="feature-num">01</span><div><h3>Machined aluminum</h3><p>CNC-milled housings, bead-blasted to a soft matte lustre.</p></div></li>
+          <li><span class="feature-num">02</span><div><h3>Memory-foam comfort</h3><p>Pressure-relief ear cushions that adapt to you over time.</p></div></li>
+          <li><span class="feature-num">03</span><div><h3>254 grams</h3><p>Featherweight balance engineered for all-day sessions.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 3. SOUND / DRIVERS (EXPLODED) ============ -->
+    <section class="section split split-left" id="sound" data-section="2">
+      <div class="split-content">
+        <p class="eyebrow reveal">Acoustics</p>
+        <h2 class="section-title reveal">Every layer,<br /><em>engineered.</em></h2>
+        <p class="section-body reveal">A 40&nbsp;mm beryllium-coated dynamic driver, acoustically sealed chambers, and a vented diaphragm architecture deliver studio-reference sound from 4&nbsp;Hz to 40&nbsp;kHz.</p>
+        <div class="stat-row reveal">
+          <div class="stat"><span class="stat-value">40<small>mm</small></span><span class="stat-label">Beryllium driver</span></div>
+          <div class="stat"><span class="stat-value">4–40k<small>Hz</small></span><span class="stat-label">Frequency range</span></div>
+          <div class="stat"><span class="stat-value">&lt;0.1<small>%</small></span><span class="stat-label">Harmonic distortion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. ACTIVE NOISE CANCELLATION ============ -->
+    <section class="section centered" id="anc" data-section="3">
+      <div class="centered-content">
+        <p class="eyebrow reveal">Adaptive ANC</p>
+        <h2 class="section-title reveal">The world,<br /><em>on mute.</em></h2>
+        <p class="section-body reveal">Eight microphones sample your surroundings 48,000 times a second. A dedicated neural audio chip cancels noise before you ever hear it — then adapts as the world changes around you.</p>
+        <div class="anc-meter reveal" aria-hidden="true">
+          <div class="anc-wave" id="ancWave"></div>
+          <div class="anc-silence">−42 dB ambient noise</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. SPATIAL AUDIO ============ -->
+    <section class="section split split-right" id="spatial" data-section="4">
+      <div class="split-content">
+        <p class="eyebrow reveal">Spatial Audio</p>
+        <h2 class="section-title reveal">Sound that<br /><em>surrounds you.</em></h2>
+        <p class="section-body reveal">Dynamic head-tracking anchors sound in space. Instruments stay exactly where the artist placed them — in front, behind, above — as you move through the world.</p>
+        <ul class="feature-list reveal">
+          <li><span class="feature-num">01</span><div><h3>Head tracking</h3><p>Gyroscope-anchored 3D soundstage with 1° precision.</p></div></li>
+          <li><span class="feature-num">02</span><div><h3>Personalized HRTF</h3><p>A soundstage tuned to the shape of your ears.</p></div></li>
+          <li><span class="feature-num">03</span><div><h3>Lossless wireless</h3><p>Hi-res 24-bit/96 kHz over AURA Link low-latency codec.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 6. BATTERY + CONNECTIVITY ============ -->
+    <section class="section split split-left" id="battery" data-section="5">
+      <div class="split-content">
+        <p class="eyebrow reveal">Endurance</p>
+        <h2 class="section-title reveal">Days of power.<br /><em>Minutes to charge.</em></h2>
+        <p class="section-body reveal">Up to 60 hours of playback with ANC on. Five minutes on the charger buys you four more hours. Pair to two devices at once and switch seamlessly between them.</p>
+        <div class="stat-row reveal">
+          <div class="stat"><span class="stat-value">60<small>hrs</small></span><span class="stat-label">Battery life</span></div>
+          <div class="stat"><span class="stat-value">5<small>min</small></span><span class="stat-label">= 4 hr charge</span></div>
+          <div class="stat"><span class="stat-value">2<small>×</small></span><span class="stat-label">Multipoint devices</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. FINISH PICKER ============ -->
+    <section class="section centered" id="finish" data-section="6">
+      <div class="centered-content finish-content">
+        <p class="eyebrow reveal">Choose Your Finish</p>
+        <h2 class="section-title reveal">Four finishes.<br /><em>One obsession.</em></h2>
+        <div class="finish-picker reveal" id="finishPicker" role="radiogroup" aria-label="Choose your finish"></div>
+        <p class="finish-name reveal" id="finishName">Obsidian Black</p>
+      </div>
+    </section>
+
+    <!-- ============ 8. REVIEWS + BUY ============ -->
+    <section class="section buy-section" id="buy" data-section="7">
+      <div class="buy-inner">
+        <div class="reviews reveal" id="reviews"></div>
+        <div class="buy-card glass reveal">
+          <p class="eyebrow">AURA X1</p>
+          <h2 class="buy-title">Ready when<br /><em>you are.</em></h2>
+          <div class="buy-price-row">
+            <span class="buy-price" id="buyPrice">$399</span>
+            <span class="buy-ship">Free shipping · 30-day returns · 2-year warranty</span>
+          </div>
+          <div class="buy-actions">
+            <button class="btn btn-primary btn-lg" id="addToCart">Add to Cart</button>
+            <button class="btn btn-gold btn-lg" id="preOrder">Pre-Order</button>
+          </div>
+          <ul class="buy-includes">
+            <li>AURA X1 headphones</li>
+            <li>Sculpted travel case</li>
+            <li>USB-C + 3.5&nbsp;mm audio cables</li>
+          </ul>
+        </div>
+      </div>
+      <footer class="footer">
+        <p>© 2026 AURA Acoustics. All product names, prices and reviews are demonstration content.</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
